@@ -1,0 +1,182 @@
+:root{--max-width:900px;--gap:12px;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+*{box-sizing:border-box}
+
+:root{--max-width:1100px;--gap:14px;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;--brand:#4f46e5}
+*{box-sizing:border-box}
+
+body{margin:0;padding:0;background:linear-gradient(180deg,#0f172a 0%, #071036 55%, #0b1220 100%);color:#e6eef8;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+.app-root{min-height:100vh;padding:40px 20px}
+.app-container{max-width:1200px;margin:0 auto}
+
+.app-hero{position:relative;padding:28px;border-radius:16px;overflow:hidden;margin-bottom:22px}
+.app-hero h1{margin:0;font-size:32px;color:var(--brand);background:linear-gradient(90deg,#e0ddff, #ffffff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.app-hero .subtitle{margin:6px 0 0;color:rgba(230,238,248,0.86);font-size:15px}
+
+/* decorative blobs */
+.app-hero::before,.app-hero::after{content:'';position:absolute;border-radius:50%;filter:blur(48px);opacity:0.55}
+.app-hero::before{width:380px;height:380px;background:radial-gradient(circle at 30% 30%, rgba(99,102,241,0.9), rgba(99,102,241,0.45));left:-90px;top:-120px}
+.app-hero::after{width:240px;height:240px;background:radial-gradient(circle at 70% 70%, rgba(79,70,229,0.8), rgba(124,58,237,0.3));right:-60px;bottom:-60px}
+
+.layout{display:grid;grid-template-columns:1fr 420px;gap:18px}
+.left-column{min-width:0}
+.right-column{min-width:0}
+
+.card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+
+.form{display:flex;flex-direction:column;gap:12px}
+.form .row{display:flex;gap:12px}
+.form label{display:flex;flex-direction:column;flex:1;font-size:14px;color:#071133}
+.form input,.form textarea,.form select{padding:10px;border:1px solid #d8e0f5;border-radius:8px;font-size:15px;background:#ffffff;color:#071133}
+.form textarea{min-height:110px}
+.form input::placeholder, .form textarea::placeholder{color:#98a0b2}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+
+.btn{padding:8px 12px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+.btn-primary{background:linear-gradient(90deg,var(--brand),#7c3aed);color:white}
+.btn-ghost{background:transparent;border:1px solid #e6e9f2;color:#0f172a}
+.btn-danger{background:#ef4444;color:white}
+.btn[disabled]{opacity:0.6;cursor:not-allowed}
+
+.notice{padding:10px;border-radius:8px;margin-bottom:10px}
+.notice.success{background:#ecfdf5;color:#065f46}
+.notice.error{background:#fff1f2;color:#9f1239}
+
+.campaigns-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.campaigns-grid{grid-auto-rows:1fr}
+
+/* fluid auto-fit for wider screens */
+@media(min-width:1300px){
+  .campaigns-grid{grid-template-columns:repeat(auto-fit, minmax(260px, 1fr))}
+}
+.campaign-card{position:relative;padding:0;border-radius:12px;background:linear-gradient(180deg,#ffffff,#fbfbff);border:1px solid #eef2ff;color:#071133;overflow:hidden}
+.campaign-card .card-accent{position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#6d28d9,#4f46e5)}
+.campaign-card .card-body{padding:14px}
+.campaign-card h3{margin:0 0 8px 0;font-size:17px;color:#041029}
+.campaign-meta{font-size:14px;color:#0f1727;margin-bottom:8px;line-height:1.35}
+.campaign-meta.truncated{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-title{margin:0;font-size:16px}
+.discount-badge{background:linear-gradient(90deg,#fde68a,#fbbf24);color:#92400e;padding:6px 10px;border-radius:10px;font-weight:800;font-size:13px}
+
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:12px}
+.actions-inline{display:flex;gap:8px;align-items:center}
+.actions-inline .btn{padding:6px 8px}
+.campaign-actions{display:flex;gap:8px}
+
+/* interior polish */
+.meta-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#061228}
+.pill.status-draft{background:#f8fafc;color:#061228}
+.pill.status-active{background:linear-gradient(90deg,#dcfce7,#bbf7d0);color:#044c2f}
+.pill.status-expired{background:#fff1f2;color:#7f1230}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border-radius:8px;background:rgba(14,165,233,0.12);color:#036b8f;font-weight:600;font-size:13px}
+.meta-small{font-size:13px;color:#334155}
+
+.campaign-meta small{display:block;color:#94a3b8}
+
+
+@media(max-width:1200px){
+  /* slightly adapt columns when narrower */
+  .layout{grid-template-columns:1fr 360px;gap:12px}
+  .campaigns-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:980px){
+  /* mobile: stack columns and simplify grid */
+  .layout{grid-template-columns:1fr;gap:14px}
+  .campaigns-grid{grid-template-columns:repeat(1,1fr)}
+
+  /* make form rows stack vertically on mobile */
+  .form .row{flex-direction:column}
+  .actions{justify-content:stretch;flex-direction:column}
+  .actions .btn{width:100%}
+
+  /* scale typography for small screens */
+  .app-hero h1{font-size:26px}
+  .app-hero .subtitle{font-size:14px}
+
+  /* campaign card full width and spacing tweaks */
+  .campaign-card{padding:0;border-radius:10px}
+  .card{padding:14px}
+
+  /* card body stacks and actions become vertical */
+  .campaign-card .card-body{padding:12px}
+  .card-head{flex-direction:column;align-items:flex-start;gap:8px}
+  .discount-badge{align-self:flex-start}
+  .card-foot{flex-direction:column;align-items:flex-start;gap:8px}
+  .actions-inline{width:100%;display:flex;flex-direction:column;gap:8px}
+  .actions-inline .btn{width:100%}
+  .campaign-card .card-accent{width:4px}
+}
+
+/* responsive improvements for very small devices */
+@media(max-width:440px){
+  .layout{padding:12px}
+  .label-icon{width:16px;height:16px}
+  .icon{width:14px;height:14px}
+  .card-inner{padding:10px}
+  .field-input input, .field-input textarea, .field-input select{font-size:13px}
+  .btn{padding:10px}
+  .discount-badge{padding:6px 8px;font-size:12px}
+  .card-title{font-size:15px}
+}
+
+/* Animations */
+@keyframes fadeInUp { from {opacity:0; transform:translateY(10px)} to {opacity:1; transform:translateY(0)} }
+@keyframes slideInRight { from {opacity:0; transform:translateX(8px)} to {opacity:1; transform:translateX(0)} }
+
+.campaign-card{animation:fadeInUp 420ms ease both; will-change: transform, opacity}
+.campaign-card:hover{transform:translateY(-6px);box-shadow:0 12px 24px rgba(79,70,229,0.08)}
+
+.notice{transform-origin:left center}
+.notice.success{animation:slideInRight 360ms ease both}
+.notice.error{animation:slideInRight 360ms ease both}
+
+/* Button micro-interactions */
+.btn{transition:transform .12s ease, box-shadow .12s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+
+/* Input focus ring */
+.form input:focus,.form textarea:focus,.form select:focus{outline:none;box-shadow:0 6px 20px rgba(79,70,229,0.08);border-color:rgba(99,102,241,0.7)}
+
+/* spinner */
+.btn-spinner, .spinner {
+  width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,0.3);border-top-color:white;animation:spin 800ms linear infinite;display:inline-block;vertical-align:middle;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* small ghost spinner for delete */
+.btn-danger .spinner{border:2px solid rgba(255,255,255,0.6);border-top-color:rgba(255,255,255,1)}
+
+/* subtle entrance for page */
+.card{opacity:0;transform:translateY(6px);animation:fadeInUp 380ms ease forwards}
+
+/* inner container and border accent */
+.card-inner{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:14px;border-radius:10px;border-left:6px solid rgba(79,70,229,0.18)}
+.inner-section{padding:8px 0;border-top:1px dashed rgba(255,255,255,0.04);margin-top:10px}
+
+/* form label and field polish */
+.field{display:flex;flex-direction:column;gap:8px}
+.field-label{display:flex;align-items:center;gap:8px;font-weight:700;color:#071133}
+.label-icon{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.field-input{display:flex;align-items:center;gap:8px}
+.field-input input,.field-input textarea,.field-input select{flex:1}
+
+.separator{height:1px;background:linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);margin:12px 0;border-radius:2px}
+
+.campaign-card{border-left:6px solid rgba(79,70,229,0.06)}
+
+/* publish button */
+.btn-publish{background:linear-gradient(90deg,#06b6d4,#06b6d4);color:white;border-radius:8px;padding:6px 10px;font-weight:700}
+.btn-publish:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(6,182,212,0.12)}
+
+/* highlight animation for newly created/published card */
+@keyframes pulseHighlight { 0% { box-shadow:0 0 0 0 rgba(79,70,229,0.12) } 70% { box-shadow:0 0 0 14px rgba(79,70,229,0.0) } 100% { box-shadow:0 0 0 0 rgba(79,70,229,0) } }
+.campaign-card.highlight{animation:pulseHighlight 1.2s ease forwards}
+
+/* icon helper */
+.icon {width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px}
+
+
+
